@@ -13,7 +13,7 @@ print('Loading files')
 porter = nltk.PorterStemmer()
 sentiments = load_sent.load_sent_word_net()
 
-def dialogue_act_features(sentence,topic_modeler):
+def dialogue_act_features(sentence):
         
     features = {}
     
@@ -21,7 +21,6 @@ def dialogue_act_features(sentence,topic_modeler):
     sent_feature(features,sentence)
     pos_feature(features,sentence)
     cap_feature(features,sentence)
-    topic_feature(features,sentence,topic_modeler)
     
     return features
     
@@ -171,5 +170,18 @@ def topic_feature(features,sentence,topic_modeler):
         features['Topic :' +str(topics[j][0])] = topics[j][1]
         
 
+ 
+
+
+
+if __name__ == "__main__":
+    sentence = "the only thing I got from college is a caffeine addiction"
+
     
-    
+    # Call the feature extraction function
+    features = dialogue_act_features(sentence)
+
+    # Print the extracted features
+    print("Extracted Features:")
+    for key, value in features.items():
+        print(f"{key}: {value}")
