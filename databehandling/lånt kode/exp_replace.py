@@ -84,7 +84,7 @@ def replace_emo(sentence):
     sentence2 = sentence
     for k in emo_repl_order:
         sentence2 = sentence2.replace(k,emo_repl[k])
-    for r, repl in re_repl.iteritems():
+    for r, repl in re_repl.items():
         sentence2 = re.sub(r,repl,sentence2)
     return sentence2
 
@@ -92,7 +92,7 @@ def replace_reg(sentence):
     sentence2 = sentence
     for k in emo_repl_order2:
         sentence2 = sentence2.replace(k,emo_repl2[k])
-    for r, repl in re_repl.iteritems(): 
+    for r, repl in re_repl.items(): 
         sentence2 = re.sub(r,repl,sentence2)
     return sentence2
 
