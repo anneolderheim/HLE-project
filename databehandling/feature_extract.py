@@ -63,8 +63,8 @@ def sent_feature(features,sentence):
     #Split in 2
     if len(tokens)==1:
         tokens+=['.']
-    f_half = tokens[0:len(tokens)/2]
-    s_half = tokens[len(tokens)/2:]
+    f_half = tokens[0:len(tokens)//2]
+    s_half = tokens[len(tokens)//2:]
     
     
     mean_sentiment_f = sentiments.score_sentence(f_half)
@@ -100,9 +100,9 @@ def sent_feature(features,sentence):
     #Split in 3
     if len(tokens)==2:
         tokens+=['.']
-    f_half = tokens[0:len(tokens)/3]
-    s_half = tokens[len(tokens)/3:2*len(tokens)/3]
-    t_half = tokens[2*len(tokens)/3:]
+    f_half = tokens[0:len(tokens)//3]
+    s_half = tokens[len(tokens)//3:2*len(tokens)//3]
+    t_half = tokens[2*len(tokens)//3:]
     
     mean_sentiment_f = sentiments.score_sentence(f_half)
     features['Positive sentiment 1/3'] = mean_sentiment_f[0]

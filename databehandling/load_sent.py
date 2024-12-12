@@ -35,7 +35,7 @@ class load_sent_word_net(object):
                     key = "%s/%s"%(POS,term.split("#")[0])
                     sent_scores[key].append((float(PosScore),float(NegScore)))
                     
-        for key, value in sent_scores.iteritems():
+        for key, value in sent_scores.items():
             sent_scores[key] = np.mean(value,axis=0)
             
         self.sent_scores = sent_scores
